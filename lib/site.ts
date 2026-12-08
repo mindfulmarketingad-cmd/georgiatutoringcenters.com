@@ -1,7 +1,7 @@
 export const site = {
   name: "Georgia Tutoring Centers",
   domain: "georgiatutoringcenters.com",
-  url: "https://georgiatutoringcenters.com",
+  url: "https://www.georgiatutoringcenters.com",
   tagline: "Find the right tutoring center for your child, anywhere in Georgia.",
   description:
     "Free directory of Georgia tutoring and learning centers. Compare math tutoring, reading help, test prep and STEM programs by city, hours, ratings and cost.",
