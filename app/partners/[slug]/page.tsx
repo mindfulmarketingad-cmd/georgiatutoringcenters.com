@@ -6,10 +6,11 @@ import LinkList from "@/components/LinkList";
 import PageBanner from "@/components/PageBanner";
 import Faqs from "@/components/Faqs";
 import Stars from "@/components/Stars";
-import MapView from "@/components/MapView";
+import ListingMinimap from "@/components/ListingMinimap";
 import SampleNotice from "@/components/SampleNotice";
 import JsonLd from "@/components/JsonLd";
 import { formatPhoneHref, getListing, listings, relatedListings } from "@/lib/listings";
+import { listingHasMap } from "@/lib/map";
 import { listingSchema, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -195,6 +196,13 @@ export default async function PartnerPage({ params }: { params: Promise<{ slug: 
             </table>
           </div>
 
+          {listingHasMap(listing) && (
+            <>
+              <h2>Location</h2>
+              <ListingMinimap listing={listing} />
+            </>
+          )}
+
           {listing.hours.length > 0 && (
             <>
               <h2>Hours of Operation</h2>
@@ -241,13 +249,6 @@ export default async function PartnerPage({ params }: { params: Promise<{ slug: 
                   </div>
                 ))}
               </div>
-            </>
-          )}
-
-          {listing.latitude != null && listing.longitude != null && (
-            <>
-              <h2>Location</h2>
-              <MapView listings={[listing]} title={listing.name} />
             </>
           )}
         </div>

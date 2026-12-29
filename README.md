@@ -316,7 +316,10 @@ is a runtime failure mode with nothing to gain here.
 Map views are rendered with plain OpenStreetMap raster tiles and no third-party
 JavaScript, which keeps the CSP tight. Heavy production traffic should move to a
 tile provider with a suitable plan (or a self-hosted tile server) and update the
-tile URL in `components/MapView.tsx` plus the `img-src` entry in `next.config.ts`.
+tile URL in `components/MapView.tsx` and `lib/map.ts` plus the `img-src` entry in
+`next.config.ts`. Individual listing pages show a lazy-loaded minimap pinned on
+the listing (`components/ListingMinimap.tsx`) when coordinates or a street
+address are present, plus a Get directions link to Google Maps.
 
 ## Security
 
