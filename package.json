@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "npm run import && next build",
+    "build": "npm run import && node scripts/cache-listing-banners.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "import": "node scripts/import-outscraper.mjs",
@@ -25,6 +25,7 @@
     "@types/react-dom": "19.1.6",
     "eslint": "9.39.5",
     "eslint-config-next": "16.3.4",
+    "sharp": "^0.34.5",
     "typescript": "5.8.3"
   }
 }

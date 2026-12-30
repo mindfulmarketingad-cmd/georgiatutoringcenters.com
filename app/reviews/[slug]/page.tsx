@@ -9,6 +9,7 @@ import Stars from "@/components/Stars";
 import SampleNotice from "@/components/SampleNotice";
 import JsonLd from "@/components/JsonLd";
 import { getListing, listings, relatedListings } from "@/lib/listings";
+import { listingBannerSrc } from "@/lib/listing-banner";
 import { listingSchema, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -50,7 +51,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       )
     : 0;
   const related = relatedListings(listing, 4);
-  const photo = listing.photo || listing.streetView;
+  const photo = listingBannerSrc(listing);
 
   return (
     <>

@@ -1,6 +1,6 @@
 /**
- * LCP banner helpers. Local artwork ships as JPEG plus WebP; remote listing
- * photos are requested at a size closer to the displayed banner.
+ * LCP banner helpers. Local artwork ships as JPEG plus WebP; cached listing
+ * banners are same-origin WebP files.
  */
 
 export type BannerSources = {
@@ -15,6 +15,13 @@ export type BannerSources = {
 const LOCAL_BANNER = /^\/photos\/([a-z0-9-]+)-banner\.jpg$/;
 
 export function bannerSources(src: string): BannerSources {
+  if (src.startsWith("/listing-banners/") && src.endsWith(".webp")) {
+    return {
+      preloadHref: src,
+      preloadType: "image/webp",
+    };
+  }
+
   const local = src.match(LOCAL_BANNER);
   if (local) {
     const name = local[1];
@@ -31,17 +38,5 @@ export function bannerSources(src: string): BannerSources {
     };
   }
 
-  const sized = sizedRemoteBanner(src);
-  return { preloadHref: sized };
-}
-
-/** Ask Google for a banner closer to a phone's pixels, without a second candidate. */
-function sizedRemoteBanner(src: string): string {
-  if (src.includes("streetviewpixels-pa.googleapis.com")) {
-    return src.replace(/([?&]w=)\d+/i, "$1720").replace(/([?&]h=)\d+/i, "$1450");
-  }
-  if (/googleusercontent\.com/i.test(src) && /=w\d+-h\d+/i.test(src)) {
-    return src.replace(/=w\d+-h\d+/i, "=w720-h450");
-  }
-  return src;
+  return { preloadHref: src };
 }
