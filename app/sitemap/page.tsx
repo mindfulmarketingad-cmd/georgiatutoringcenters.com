@@ -77,6 +77,7 @@ export default function SitemapPage() {
   const legalPages = byLabel(
     [
       { href: "/disclaimer", label: "Disclaimer" },
+      { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/terms", label: "Terms of use" },
       { href: "/sitemap", label: "Sitemap" },

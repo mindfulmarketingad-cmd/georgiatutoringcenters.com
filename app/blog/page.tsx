@@ -42,7 +42,8 @@ export default function BlogHub() {
           <p className="lede">
             Straightforward guides on choosing a tutoring center, preparing for the SAT and ACT,
             supporting math and reading at home, and deciding between online and in-person help.
-            Written for families comparing real options in Georgia.
+            Buying guides cover SAT prep books, ACT prep books and study tools for tutoring
+            sessions. Written for families comparing real options in Georgia.
           </p>
           <p className="form-help">
             Topics covered: {categories.join(", ")}.

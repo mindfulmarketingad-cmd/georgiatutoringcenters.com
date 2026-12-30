@@ -28,6 +28,7 @@ const staticPages: SearchDoc[] = [
   { title: "Privacy Policy", url: "/privacy", type: "Page", summary: "How this site handles data, cookies and advertising.", keywords: "privacy cookies data" },
   { title: "Terms of Use", url: "/terms", type: "Page", summary: "The terms that govern use of this directory.", keywords: "terms conditions legal" },
   { title: "Disclaimer", url: "/disclaimer", type: "Page", summary: "Editorial and accuracy disclaimer for directory listings.", keywords: "disclaimer accuracy" },
+  { title: "Affiliate Disclosure", url: "/affiliate-disclosure", type: "Page", summary: "How Amazon Associate and other affiliate links work on this site.", keywords: "affiliate disclosure amazon associate commission" },
 ];
 
 let cache: SearchDoc[] | null = null;
