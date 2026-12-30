@@ -11,6 +11,7 @@ import SampleNotice from "@/components/SampleNotice";
 import JsonLd from "@/components/JsonLd";
 import { formatPhoneHref, getListing, listings, relatedListings } from "@/lib/listings";
 import { listingHasMap } from "@/lib/map";
+import { listingBannerSrc } from "@/lib/listing-banner";
 import { listingSchema, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -43,7 +44,7 @@ export default async function PartnerPage({ params }: { params: Promise<{ slug: 
 
   const related = relatedListings(listing, 6);
   const openDays = listing.hours.filter((h) => h.hours && !/closed/i.test(h.hours));
-  const photo = listing.photo || listing.streetView;
+  const photo = listingBannerSrc(listing);
 
   return (
     <>

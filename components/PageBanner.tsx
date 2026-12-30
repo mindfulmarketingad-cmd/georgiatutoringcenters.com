@@ -1,7 +1,5 @@
-"use client";
-
-/* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
+import BannerImage from "@/components/BannerImage";
+import BannerVideo from "@/components/BannerVideo";
 
 const DEFAULT_IMAGE = "/hero-banner.png";
 
@@ -30,44 +28,12 @@ export default function PageBanner({
   video,
   children,
 }: Props) {
-  const [src, setSrc] = useState(image || DEFAULT_IMAGE);
-  const fallBack = () => setSrc(DEFAULT_IMAGE);
-  // Covers remote images that fail before React hydrates, where the error
-  // event is never delivered to the handler below.
-  const checkOnMount = (node: HTMLImageElement | null) => {
-    if (node && node.complete && node.naturalWidth === 0) fallBack();
-  };
+  const poster = image || DEFAULT_IMAGE;
 
   return (
     <section className="page-banner">
-      <img
-        className="page-banner-img"
-        src={src}
-        alt={alt}
-        aria-hidden={alt ? undefined : true}
-        width={2400}
-        height={1000}
-        fetchPriority={priority ? "high" : "auto"}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        referrerPolicy="no-referrer"
-        ref={checkOnMount}
-        onError={fallBack}
-      />
-      {video && (
-        <video
-          className="page-banner-video"
-          src={video}
-          poster={src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-        />
-      )}
+      <BannerImage image={image} alt={alt} priority={priority} />
+      {video && <BannerVideo src={video} poster={poster} />}
       <div className="page-banner-inner">
         <div className="page-banner-bar">
           {eyebrow && <span className="page-banner-eyebrow">{eyebrow}</span>}

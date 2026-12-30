@@ -123,6 +123,4 @@ export function totalReviews(items: Listing[] = listings): number {
   return items.reduce((sum, l) => sum + l.reviewCount, 0);
 }
 
-export function formatPhoneHref(phone: string): string {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
-}
+export { formatPhoneHref } from "@/lib/phone";
