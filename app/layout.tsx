@@ -58,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <AdSense />
+        <script src="/directions.js" defer />
       </body>
     </html>
   );
