@@ -1,4 +1,5 @@
 import type { Article } from "./types";
+import { affiliatePosts } from "./affiliate-posts";
 
 export const blogPosts: Article[] = [
   {
@@ -468,6 +469,7 @@ export const blogPosts: Article[] = [
       },
     ],
   },
+  ...affiliatePosts,
 ];
 
 export function getPost(slug: string): Article | undefined {

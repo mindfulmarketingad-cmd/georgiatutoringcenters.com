@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/contact"), changeFrequency: "yearly", priority: 0.5 },
     { url: url("/sitemap"), changeFrequency: "weekly", priority: 0.3 },
     { url: url("/disclaimer"), changeFrequency: "yearly", priority: 0.2 },
+    { url: url("/affiliate-disclosure"), changeFrequency: "yearly", priority: 0.2 },
     { url: url("/privacy"), changeFrequency: "yearly", priority: 0.2 },
     { url: url("/terms"), changeFrequency: "yearly", priority: 0.2 },
   ] as const).map((entry) => ({ ...entry, lastModified: listingsUpdated }));

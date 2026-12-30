@@ -43,6 +43,7 @@ export const footerLinks = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/disclaimer", label: "Disclaimer" },
+  { href: "/affiliate-disclosure", label: "Affiliate Disclosure" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/sitemap", label: "Sitemap" },

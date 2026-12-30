@@ -13,6 +13,7 @@ import { cities, listings, services, topRated } from "@/lib/listings";
 import { counties } from "@/lib/content/counties";
 import { CATEGORY_VARIANTS } from "@/lib/content/categories";
 import { itemListSchema, pageMeta } from "@/lib/seo";
+import { FIND_HUB_GUIDES } from "@/lib/content/related-guides";
 
 export const metadata: Metadata = pageMeta({
   title: "Find Tutoring Centers in Georgia | Browse by City and Subject",
@@ -166,6 +167,16 @@ export default function FindHub() {
               }))}
             />
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <h2>Guides</h2>
+          <p className="lede">
+            Buying and planning guides for families who are already comparing centers.
+          </p>
+          <LinkList items={FIND_HUB_GUIDES} />
         </div>
       </section>
 

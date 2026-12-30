@@ -10,6 +10,8 @@ import ArticleBody from "@/components/ArticleBody";
 import Faqs from "@/components/Faqs";
 import JsonLd from "@/components/JsonLd";
 import { AuthorByline, AuthorCard } from "@/components/AuthorByline";
+import AffiliateDisclosure from "@/components/AffiliateDisclosure";
+import RichText from "@/components/RichText";
 import { authorOrDefault } from "@/lib/content/authors";
 import { blogPosts, getPost } from "@/lib/content/blog";
 import { articleSchema, pageMeta } from "@/lib/seo";
@@ -77,7 +79,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             updated={post.updated}
             readMinutes={post.readMinutes}
           />
-          <p className="lede">{post.intro}</p>
+          {post.affiliate && <AffiliateDisclosure />}
+          <p className="lede">
+            <RichText text={post.intro} />
+          </p>
 
           <ContentPhoto
             src={photoFor(post.slug).inline}

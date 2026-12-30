@@ -13,6 +13,7 @@ import { averageRating, cities, services, totalReviews } from "@/lib/listings";
 import { paginate, pageHref } from "@/lib/pagination";
 import { itemListSchema } from "@/lib/seo";
 import { titleCase } from "@/lib/text";
+import { guidesForFindPage } from "@/lib/content/related-guides";
 
 /**
  * One page of a city or subject listing. The busiest subject page carries
@@ -195,6 +196,9 @@ export default function FindPageView({ page, pageNumber }: { page: FindPage; pag
               <LinkList split={block.items.length > 6} items={block.items} />
             </div>
           ))}
+
+          <h2>Guides</h2>
+          <LinkList items={guidesForFindPage(page)} />
 
           <h2>Keep Browsing</h2>
           <LinkList

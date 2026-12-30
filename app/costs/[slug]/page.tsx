@@ -120,6 +120,18 @@ export default async function CostGuidePage({ params }: { params: Promise<{ slug
 
           <AuthorCard author={author} />
 
+          {guide.slug === "sat-act-test-prep-cost" && (
+            <>
+              <h2>Guides</h2>
+              <p>
+                If you are buying books or desk gear before a class starts, see the{" "}
+                <Link href="/blog/best-sat-prep-books">best SAT prep books</Link>, the{" "}
+                <Link href="/blog/best-act-prep-books">best ACT prep books</Link> and the{" "}
+                <Link href="/blog/best-study-tools-for-tutoring">best study tools for tutoring</Link>.
+              </p>
+            </>
+          )}
+
           <h2>Find Centers in This Price Range</h2>
           <p>
             Use the <Link href="/find">Find hub</Link> to shortlist centers in your city, then check
