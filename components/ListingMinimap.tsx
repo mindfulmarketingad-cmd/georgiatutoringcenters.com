@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import DirectionsLink from "@/components/DirectionsLink";
 import type { Listing } from "@/lib/listings";
 import {
   hasCoordinates,
@@ -58,14 +59,7 @@ export default function ListingMinimap({ listing }: { listing: Listing }) {
         </p>
       ) : null}
       <p className="listing-minimap-actions">
-        <a
-          className="btn btn--ghost btn--sm"
-          href={directions}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Get directions
-        </a>
+        <DirectionsLink listing={listing} />
       </p>
     </div>
   );

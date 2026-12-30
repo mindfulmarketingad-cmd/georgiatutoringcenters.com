@@ -319,7 +319,10 @@ tile provider with a suitable plan (or a self-hosted tile server) and update the
 tile URL in `components/MapView.tsx` and `lib/map.ts` plus the `img-src` entry in
 `next.config.ts`. Individual listing pages show a lazy-loaded minimap pinned on
 the listing (`components/ListingMinimap.tsx`) when coordinates or a street
-address are present, plus a Get directions link to Google Maps.
+address are present, plus a Get directions link. The default href is a Google
+Maps directions URL. A deferred script (`public/directions.js`) rewrites that
+link to Apple Maps on iPhone and iPad, and opens it in the same tab on mobile
+so the device maps app can take over. Desktop keeps Google Maps in a new tab.
 
 ## Security
 
