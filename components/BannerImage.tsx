@@ -25,7 +25,7 @@ export default function BannerImage({
   const img = (
     <img
       className="page-banner-img"
-      src={src}
+      src={sources.srcSet ? src : sources.preloadHref}
       srcSet={sources.srcSet}
       sizes={sources.sizes}
       alt={alt}

@@ -1,6 +1,6 @@
 /**
  * LCP banner helpers. Local artwork ships as JPEG plus WebP; remote listing
- * photos keep their original URL and gain a smaller candidate for phones.
+ * photos are requested at a size closer to the displayed banner.
  */
 
 export type BannerSources = {
@@ -31,31 +31,17 @@ export function bannerSources(src: string): BannerSources {
     };
   }
 
-  const remote = remoteSrcSet(src);
-  if (remote) {
-    return {
-      srcSet: remote.srcSet,
-      sizes: "100vw",
-      preloadHref: remote.preloadHref,
-    };
-  }
-
-  return { preloadHref: src };
+  const sized = sizedRemoteBanner(src);
+  return { preloadHref: sized };
 }
 
-function remoteSrcSet(src: string): { srcSet: string; preloadHref: string } | null {
+/** Ask Google for a banner closer to a phone's pixels, without a second candidate. */
+function sizedRemoteBanner(src: string): string {
   if (src.includes("streetviewpixels-pa.googleapis.com")) {
-    const small = src.replace(/([?&]w=)\d+/i, "$1640").replace(/([?&]h=)\d+/i, "$1400");
-    if (small === src) return { srcSet: src, preloadHref: src };
-    // Keep the preload on the original candidate. Lighthouse mobile is ~721
-    // device pixels wide, so a 640w preload would download twice.
-    return { srcSet: `${small} 640w, ${src} 800w`, preloadHref: src };
+    return src.replace(/([?&]w=)\d+/i, "$1720").replace(/([?&]h=)\d+/i, "$1450");
   }
-
   if (/googleusercontent\.com/i.test(src) && /=w\d+-h\d+/i.test(src)) {
-    const small = src.replace(/=w\d+-h\d+/i, "=w640-h400");
-    return { srcSet: `${small} 640w, ${src} 800w`, preloadHref: src };
+    return src.replace(/=w\d+-h\d+/i, "=w720-h450");
   }
-
-  return null;
+  return src;
 }
