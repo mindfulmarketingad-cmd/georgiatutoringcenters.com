@@ -48,6 +48,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-US">
+      <head>
+        <link rel="preconnect" href="https://streetviewpixels-pa.googleapis.com" />
+        <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+        <link rel="dns-prefetch" href="https://lh4.googleusercontent.com" />
+        <link rel="dns-prefetch" href="https://lh5.googleusercontent.com" />
+        <link rel="dns-prefetch" href="https://lh6.googleusercontent.com" />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to main content

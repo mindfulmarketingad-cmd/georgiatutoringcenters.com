@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import FeaturedImage from "@/components/FeaturedImage";
 import MapView from "@/components/MapView";
 import Stars from "@/components/Stars";
-import { formatPhoneHref, type Listing } from "@/lib/listings";
+import type { Listing } from "@/lib/listings";
+import { formatPhoneHref } from "@/lib/phone";
 
 export type Chip = { label: string; href: string; active?: boolean };
 

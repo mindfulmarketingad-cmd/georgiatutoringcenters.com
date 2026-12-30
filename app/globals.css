@@ -78,7 +78,11 @@ li { margin-bottom: 0.4em; }
 .skip-link:focus { left: 0; }
 
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.15rem; }
-.section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
 .section--tint { background: var(--green-50); }
 .section--soft { background: var(--cream); }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 62ch; }
@@ -820,6 +824,9 @@ li { margin-bottom: 0.4em; }
   position: relative;
   background: var(--green-50);
   border-bottom: 3px solid var(--green-100);
+}
+.page-banner picture {
+  display: block;
 }
 .page-banner-img {
   display: block;

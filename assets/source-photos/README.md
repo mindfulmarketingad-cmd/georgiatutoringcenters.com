@@ -2,7 +2,8 @@
 
 Original uploads. Next does not serve files from `app/`, so the originals live
 here and `npm run photos` (scripts/make-photos.mjs) writes optimised banner and
-inline versions into `public/photos/`, which is what the site loads.
+inline versions into `public/photos/`, which is what the site loads. Banner
+crops are stored as JPEG and WebP, with an 800px-wide file for phones.
 
 | File | Used as |
 | --- | --- |
